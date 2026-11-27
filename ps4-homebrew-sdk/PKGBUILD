@@ -1,17 +1,17 @@
-_prefix=ps4-homebrew-
-_pkgname=sdk
-pkgname=$_prefix$_pkgname
+pkgname=ps4-homebrew-sdk-git
 pkgver=0.8.4.r1.g848af7d
-pkgrel=4
+pkgrel=5
 pkgdesc="An SDK for PS4 homebrew"
 arch=(any)
 license=(GPL-3.0-or-later)
-url="https://github.com/${_prefix}dev/$_pkgname"
+url="https://github.com/ps4-homebrew-dev/sdk"
 source=("git+$url.git")
 sha256sums=('SKIP')
-groups=("${_prefix}dev")
+groups=("ps4-homebrew-dev")
 options=(!strip staticlibs !buildflags)
 makedepends=('git' 'clang' 'llvm' 'lld')
+provides=(ps4-homebrew-sdk)
+conflicts=(ps4-homebrew-sdk)
 
 prepare() {
 	export PS4_HOMEBREW_SDK=${PS4_HOMEBREW_SDK:-/opt/ps4-homebrew-sdk}
@@ -27,5 +27,6 @@ build() {
 }
 
 package() {
-	make -C sdk install DESTDIR="${pkgdir}/${PS4_HOMEBREW_SDK}"
+	make -C sdk install DESTDIR="$pkgdir/$PS4_HOMEBREW_SDK"
+	ln -s /usr/bin/make "$pkgdir/$PS4_HOMEBREW_SDK"/bin/gmake
 }
