@@ -6,7 +6,7 @@ pkgname=(
 	ps5-payload-libminizip
 )
 pkgver=1.4
-pkgrel=3
+pkgrel=4
 pkgdesc='Deflate compression method library'
 arch=(x86_64_ps4 x86_64_ps5)
 url='http://www.zlib.net/'
@@ -18,8 +18,8 @@ makedepends_x86_64_ps5=('ps5-payload-sdk')
 makedepends=('clang' 'llvm' 'lld')
 
 prepare() {
-	export PS5_PAYLOAD_SDK=${PS5_PAYLOAD_SDK:-/opt/ps5-payload-sdk}
 	export PS4_HOMEBREW_SDK=${PS4_HOMEBREW_SDK:-/opt/ps4-homebrew-sdk}
+	export PS5_PAYLOAD_SDK=${PS5_PAYLOAD_SDK:-/opt/ps5-payload-sdk}
 
 	cd $pkgbase-$pkgver/contrib/minizip
 	autoreconf --force --verbose --install
