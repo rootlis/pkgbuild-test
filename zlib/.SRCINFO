@@ -1,0 +1,45 @@
+pkgbase = zlib
+	pkgdesc = Deflate compression method library
+	pkgver = 1.4
+	pkgrel = 3
+	url = http://www.zlib.net/
+	arch = x86_64_ps4
+	arch = x86_64_ps5
+	license = Zlib
+	makedepends = clang
+	makedepends = llvm
+	makedepends = lld
+	source = https://github.com/madler/zlib/releases/download/v1.4/zlib-1.4.tar.gz
+	sha256sums = 02dd159783677a749c04adbdd02b55b8a2bcc7e054f51b76b549199a916ad584
+	makedepends_x86_64_ps4 = ps4-homebrew-sdk
+	makedepends_x86_64_ps5 = ps5-payload-sdk
+
+pkgname = ps4-homebrew-zlib
+	arch = x86_64_ps4
+	groups = ps4-homebrew-dev
+	options = !strip
+	options = !libtool
+	options = staticlibs
+
+pkgname = ps4-homebrew-libminizip
+	pkgdesc = Mini zip and unzip based on zlib
+	arch = x86_64_ps4
+	groups = ps4-homebrew-dev
+	options = !strip
+	options = !libtool
+	options = staticlibs
+
+pkgname = ps5-payload-zlib
+	arch = x86_64_ps5
+	groups = ps5-payload-dev
+	options = !strip
+	options = libtool
+	options = staticlibs
+
+pkgname = ps5-payload-libminizip
+	pkgdesc = Mini zip and unzip based on zlib
+	arch = x86_64_ps5
+	groups = ps5-payload-dev
+	options = !strip
+	options = libtool
+	options = staticlibs

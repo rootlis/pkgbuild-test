@@ -1,0 +1,92 @@
+pkgbase=zlib
+pkgname=(
+	ps4-homebrew-zlib
+	ps4-homebrew-libminizip
+	ps5-payload-zlib
+	ps5-payload-libminizip
+)
+pkgver=1.4
+pkgrel=3
+pkgdesc='Deflate compression method library'
+arch=(x86_64_ps4 x86_64_ps5)
+url='http://www.zlib.net/'
+license=(Zlib)
+source=("https://github.com/madler/zlib/releases/download/v$pkgver/$pkgbase-$pkgver.tar.gz")
+sha256sums=('02dd159783677a749c04adbdd02b55b8a2bcc7e054f51b76b549199a916ad584')
+makedepends_x86_64_ps4=('ps4-homebrew-sdk')
+makedepends_x86_64_ps5=('ps5-payload-sdk')
+makedepends=('clang' 'llvm' 'lld')
+
+prepare() {
+	export PS5_PAYLOAD_SDK=${PS5_PAYLOAD_SDK:-/opt/ps5-payload-sdk}
+	export PS4_HOMEBREW_SDK=${PS4_HOMEBREW_SDK:-/opt/ps4-homebrew-sdk}
+
+	cd $pkgbase-$pkgver/contrib/minizip
+	autoreconf --force --verbose --install
+	# NOTE: We are not running autoreconf for the top-level project,
+	# because `configure` is a custom script.
+}
+
+build() {
+	case $CARCH in
+	x86_64_ps4) source "${PS4_HOMEBREW_SDK}/toolchain/orbis.sh" ;;
+	x86_64_ps5) source "${PS5_PAYLOAD_SDK}/toolchain/prospero.sh" ;;
+	esac
+
+	cd $pkgbase-$pkgver
+	./configure --prefix="${PREFIX}" --host=x86_64-pc-freebsd \
+		--enable-static --disable-shared
+	${MAKE}
+
+	cd contrib/minizip
+	./configure --prefix="${PREFIX}" --host=x86_64 --enable-static=yes
+	${MAKE}
+}
+
+package_ps4-homebrew-zlib() {
+	arch=(x86_64_ps4)
+	options=(!strip !libtool staticlibs)
+	groups=('ps4-homebrew-dev')
+
+	source "${PS4_HOMEBREW_SDK}/toolchain/orbis.sh"
+	cd $pkgbase-$pkgver
+
+	${MAKE} install DESTDIR="${pkgdir}/${SYSROOT}"
+}
+
+package_ps4-homebrew-libminizip() {
+	pkgdesc='Mini zip and unzip based on zlib'
+	arch=(x86_64_ps4)
+	options=(!strip !libtool staticlibs)
+	groups=('ps4-homebrew-dev')
+
+	source "${PS4_HOMEBREW_SDK}/toolchain/orbis.sh"
+	cd $pkgbase-$pkgver/contrib/minizip
+
+	${MAKE} install DESTDIR="${pkgdir}/${SYSROOT}"
+}
+
+package_ps5-payload-zlib() {
+	arch=(x86_64_ps5)
+	options=(!strip libtool staticlibs)
+	groups=('ps5-payload-dev')
+
+	source "${PS5_PAYLOAD_SDK}/toolchain/prospero.sh"
+	cd $pkgbase-$pkgver
+
+	${MAKE} install DESTDIR="${pkgdir}/${PS5_SYSROOT}"
+	${PS5_CROSS_FIX_ROOT} "${pkgdir}/${PS5_SYSROOT}/${PREFIX}"
+}
+
+package_ps5-payload-libminizip() {
+	pkgdesc='Mini zip and unzip based on zlib'
+	arch=(x86_64_ps5)
+	options=(!strip libtool staticlibs)
+	groups=('ps5-payload-dev')
+
+	source "${PS5_PAYLOAD_SDK}/toolchain/prospero.sh"
+	cd $pkgbase-$pkgver/contrib/minizip
+
+	${MAKE} install DESTDIR="${pkgdir}/${PS5_SYSROOT}"
+	${PS5_CROSS_FIX_ROOT} "${pkgdir}/${PS5_SYSROOT}/${PREFIX}"
+}
