@@ -1,0 +1,56 @@
+pkgbase=openlibm
+pkgname=(ps4-homebrew-$pkgbase ps5-payload-$pkgbase)
+pkgver=0.8.6
+pkgrel=1
+pkgdesc='Standalone implementation of C mathematical functions'
+arch=(x86_64_ps4 x86_64_ps5)
+url='https://openlibm.org/'
+license=(MIT)
+source=("https://github.com/JuliaMath/$pkgbase/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('347998968cfeb2f9b91de6a8e85d2ba92dec0915d53500a4bc483e056f85b94c')
+makedepends_x86_64_ps4=('ps4-homebrew-sdk')
+makedepends_x86_64_ps5=('ps5-payload-sdk')
+makedepends=('clang' 'llvm' 'lld' 'cmake')
+
+prepare() {
+	export PS4_HOMEBREW_SDK=${PS4_HOMEBREW_SDK:-/opt/ps4-homebrew-sdk}
+	export PS5_PAYLOAD_SDK=${PS5_PAYLOAD_SDK:-/opt/ps5-payload-sdk}
+}
+
+build() {
+	cd $pkgbase-$pkgver
+
+	case $CARCH in
+	x86_64_ps4) source "${PS4_HOMEBREW_SDK}/toolchain/orbis.sh" ;;
+	x86_64_ps5) source "${PS5_PAYLOAD_SDK}/toolchain/prospero.sh" ;;
+	esac
+
+	${CMAKE} -B build -S . -DCMAKE_INSTALL_LIBDIR="${PREFIX}/lib"
+	${MAKE} -C build
+}
+
+package_ps4-homebrew-openlibm() {
+	arch=(x86_64_ps4)
+	options=(!strip staticlibs)
+	groups=('ps4-homebrew-dev')
+
+	cd $pkgbase-$pkgver
+
+	source "${PS4_HOMEBREW_SDK}/toolchain/orbis.sh"
+
+	${MAKE} -C build install DESTDIR="${pkgdir}/${SYSROOT}"
+	ln -s libopenlibm.a "${pkgdir}/${SYSROOT}/${PREFIX}/lib/libm.a"
+}
+
+package_ps5-payload-openlibm() {
+	arch=(x86_64_ps5)
+	options=(!strip libtool staticlibs)
+	groups=('ps5-payload-dev')
+
+	cd $pkgbase-$pkgver
+
+	source "${PS5_PAYLOAD_SDK}/toolchain/prospero.sh"
+
+	${MAKE} -C build install DESTDIR="${pkgdir}/${PS5_SYSROOT}"
+	ln -s libopenlibm.a "${pkgdir}/${PS5_SYSROOT}/${PREFIX}/lib/libm.a"
+}
