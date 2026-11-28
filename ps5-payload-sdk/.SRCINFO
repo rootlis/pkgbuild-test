@@ -1,7 +1,7 @@
-pkgbase = ps5-payload-sdk
+pkgbase = ps5-payload-sdk-git
 	pkgdesc = An SDK for PS5 payloads that uses dynamic linking
-	pkgver = 0.45.r3.g8816aee
-	pkgrel = 4
+	pkgver = 0.50.r0.g4122b71
+	pkgrel = 1
 	url = https://github.com/ps5-payload-dev/sdk
 	arch = any
 	groups = ps5-payload-dev
@@ -10,6 +10,8 @@ pkgbase = ps5-payload-sdk
 	makedepends = clang
 	makedepends = llvm
 	makedepends = lld
+	provides = ps5-payload-sdk
+	conflicts = ps5-payload-sdk
 	options = !buildflags
 	options = !strip
 	options = libtool
@@ -17,4 +19,4 @@ pkgbase = ps5-payload-sdk
 	source = git+https://github.com/ps5-payload-dev/sdk.git
 	sha256sums = SKIP
 
-pkgname = ps5-payload-sdk
+pkgname = ps5-payload-sdk-git

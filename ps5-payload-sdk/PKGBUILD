@@ -1,17 +1,17 @@
-_prefix=ps5-payload-
-_pkgname=sdk
-pkgname=$_prefix$_pkgname
-pkgver=0.45.r3.g8816aee
-pkgrel=4
+pkgname=ps5-payload-sdk-git
+pkgver=0.50.r0.g4122b71
+pkgrel=1
 pkgdesc="An SDK for PS5 payloads that uses dynamic linking"
 arch=('any')
 license=(GPL-3.0-or-later)
-url="https://github.com/${_prefix}dev/$_pkgname"
+url="https://github.com/ps5-payload-dev/sdk"
 source=("git+$url.git")
 sha256sums=('SKIP')
-groups=("${_prefix}dev")
+groups=("ps5-payload-dev")
 options=(!buildflags !strip libtool staticlibs)
 makedepends=('git' 'clang' 'llvm' 'lld')
+provides=(ps5-payload-sdk)
+conflicts=(ps5-payload-sdk)
 
 prepare() {
 	export PS5_PAYLOAD_SDK=${PS5_PAYLOAD_SDK:-/opt/ps5-payload-sdk}
