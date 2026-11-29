@@ -1,15 +1,15 @@
 pkgname=ps5-payload-sdk-git
 pkgver=0.50.r0.g4122b71
-pkgrel=1
+pkgrel=2
 pkgdesc="An SDK for PS5 payloads that uses dynamic linking"
-arch=('any')
+arch=(any)
 license=(GPL-3.0-or-later)
 url="https://github.com/ps5-payload-dev/sdk"
-source=("git+$url.git")
-sha256sums=('SKIP')
-groups=("ps5-payload-dev")
+source=("$pkgname::git+$url.git")
+sha256sums=(SKIP)
+groups=(ps5-payload-dev)
 options=(!buildflags !strip libtool staticlibs)
-makedepends=('git' 'clang' 'llvm' 'lld')
+makedepends=(git clang llvm lld)
 provides=(ps5-payload-sdk)
 conflicts=(ps5-payload-sdk)
 
@@ -18,14 +18,14 @@ prepare() {
 }
 
 pkgver() {
-	git -C sdk describe --tags --long \
+	git -C $pkgname describe --tags --long \
 	| sed 's/^[^0-9]*//; s/\([^-]*-g\)/r\1/; s/-/./g'
 }
 
 build() {
-	make -C sdk
+	make -C $pkgname
 }
 
 package() {
-	make -C sdk install DESTDIR="${pkgdir}/${PS5_PAYLOAD_SDK}"
+	make -C $pkgname install DESTDIR="${pkgdir}/${PS5_PAYLOAD_SDK}"
 }
