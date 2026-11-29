@@ -1,9 +1,7 @@
 pkgbase=zlib
 pkgname=(
-	ps4-homebrew-zlib
-	ps4-homebrew-libminizip
-	ps5-payload-zlib
-	ps5-payload-libminizip
+	ps4-homebrew-$pkgbase	ps5-payload-$pkgbase
+	ps4-homebrew-libminizip	ps5-payload-libminizip
 )
 pkgver=1.4
 pkgrel=4
@@ -11,7 +9,7 @@ pkgdesc='Deflate compression method library'
 arch=(x86_64_ps4 x86_64_ps5)
 url='http://www.zlib.net/'
 license=(Zlib)
-source=("https://github.com/madler/zlib/releases/download/v$pkgver/$pkgbase-$pkgver.tar.gz")
+source=("https://github.com/madler/$pkgbase/releases/download/v$pkgver/$pkgbase-$pkgver.tar.gz")
 sha256sums=('02dd159783677a749c04adbdd02b55b8a2bcc7e054f51b76b549199a916ad584')
 makedepends_x86_64_ps4=('ps4-homebrew-sdk')
 makedepends_x86_64_ps5=('ps5-payload-sdk')
@@ -42,7 +40,6 @@ build() {
 
 package_ps4-homebrew-zlib() {
 	arch=(x86_64_ps4)
-	options=(!strip !libtool staticlibs)
 	groups=('ps4-homebrew-dev')
 
 	source "${PS4_HOMEBREW_SDK}/toolchain/orbis.sh"
@@ -54,7 +51,6 @@ package_ps4-homebrew-zlib() {
 package_ps4-homebrew-libminizip() {
 	pkgdesc='Mini zip and unzip based on zlib'
 	arch=(x86_64_ps4)
-	options=(!strip !libtool staticlibs)
 	groups=('ps4-homebrew-dev')
 	depends=(ps4-homebrew-zlib)
 
@@ -66,7 +62,6 @@ package_ps4-homebrew-libminizip() {
 
 package_ps5-payload-zlib() {
 	arch=(x86_64_ps5)
-	options=(!strip libtool staticlibs)
 	groups=('ps5-payload-dev')
 
 	source "${PS5_PAYLOAD_SDK}/toolchain/prospero.sh"
@@ -79,7 +74,6 @@ package_ps5-payload-zlib() {
 package_ps5-payload-libminizip() {
 	pkgdesc='Mini zip and unzip based on zlib'
 	arch=(x86_64_ps5)
-	options=(!strip libtool staticlibs)
 	groups=('ps5-payload-dev')
 	depends=(ps5-payload-zlib)
 
