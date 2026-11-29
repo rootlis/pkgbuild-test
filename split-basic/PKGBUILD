@@ -1,0 +1,80 @@
+# This is an example of a PKGBUILD for splitting packages. Use this as a
+# start to creating your own, and remove these comments. For more information,
+# see 'man PKGBUILD'. NOTE: Please fill out the license field for your package!
+# If it is unknown, then please put 'unknown'.
+
+# Maintainer: Your Name <youremail@domain.com>
+pkgbase=BASE
+pkgname=(pkg1 pkg2)
+pkgver=1
+pkgrel=8
+pkgdesc="test description"
+arch=(x86_64 aarch64)
+source=("PKGBUILD.tar.zst")
+sha256sums=('9d758ec5e6fdb615dab4c53ff05adde40090a69b9e7a0be9cab3ef9900ea033c')
+makedepends=(linux-lts)
+makedepends_x86_64=(ps5-payload-sdk)
+makedepends_aarch64=(ps4-homebrew-sdk)
+
+prepare() {
+	echo 'prepare() sees this:'
+	{
+		echo "pwd: $PWD"
+		tree -C
+		echo 'env:'
+		env | sed 's/^/	/'
+	} | sed 's/^/	/'
+	echo 'prepare left this here' >from-prepare.txt
+}
+
+build() {
+	echo 'build() sees this:'
+	{
+		echo "pwd: $PWD"
+		tree -C
+		echo 'env:'
+		env | sed 's/^/	/'
+	} | sed 's/^/	/'
+	echo 'build left this here' >from-build.txt
+}
+
+check() {
+	echo 'check() sees this:'
+	{
+		echo "pwd: $PWD"
+		tree -C
+		echo 'env:'
+		env | sed 's/^/	/'
+	} | sed 's/^/	/'
+	echo 'check left this here' >from-check.txt
+}
+
+package_pkg1() {
+	pkgdesc="package_pkg1"
+	arch=(aarch64)
+
+	cp $srcdir/PKGBUILD $pkgdir
+	echo 'package_pkg1() sees this:'
+	{
+		echo "pwd: $PWD"
+		tree -C
+		echo 'env:'
+		env | sed 's/^/	/'
+	} | sed 's/^/	/'
+	echo 'package_pkg1 left this here' >from-package_pkg1.txt
+}
+
+package_pkg2() {
+	pkgdesc="package_pkg2"
+	arch=(x86_64)
+
+	cp $srcdir/../.SRCINFO $pkgdir/SRCINFO
+	echo 'package_pkg2() sees this:'
+	{
+		echo "pwd: $PWD"
+		tree -C
+		echo 'env:'
+		env | sed 's/^/	/'
+	} | sed 's/^/	/'
+	echo 'package_pkg2 left this here' >from-package_pkg2.txt
+}

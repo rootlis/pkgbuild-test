@@ -1,0 +1,16 @@
+pkgbase = BASE
+	pkgdesc = test description
+	pkgver = 1
+	pkgrel = 3
+	arch = x86_64
+	arch = aarch64
+	source = PKGBUILD.tar.zst
+	sha256sums = 9d758ec5e6fdb615dab4c53ff05adde40090a69b9e7a0be9cab3ef9900ea033c
+
+pkgname = pkg1
+	pkgdesc = package_pkg1
+	arch = aarch64
+
+pkgname = pkg2
+	pkgdesc = package_pkg2
+	arch = x86_64
