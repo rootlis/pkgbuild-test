@@ -7,10 +7,10 @@
 pkgbase=BASE
 pkgname=pkg2
 pkgver=1
-pkgrel=9
+pkgrel=10
 pkgdesc="test description"
-arch=(x86_64 aarch64)
-source=("testfile.txt")
+arch=(x86_64_ps4 aarch64)
+source=(testfile.txt)
 sha256sums=('5891b5b522d5df086d0ff0b110fbd9d21bb4fc7163af34d08286a2e846f6be03')
 makedepends=(linux-lts tree)
 makedepends_x86_64=(ps5-payload-sdk)
@@ -51,7 +51,7 @@ check() {
 
 package_pkg2() {
 	pkgdesc="package_pkg2"
-	arch=(x86_64)
+	arch=(x86_64_ps4)
 
 	cp testfile.txt $pkgdir
 	echo 'package_pkg2() sees this:'
