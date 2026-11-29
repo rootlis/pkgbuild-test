@@ -1,7 +1,7 @@
 pkgbase = BASE
 	pkgdesc = test description
 	pkgver = 1
-	pkgrel = 10
+	pkgrel = 11
 	arch = x86_64_ps4
 	arch = aarch64
 	makedepends = linux-lts
@@ -12,4 +12,3 @@ pkgbase = BASE
 
 pkgname = pkg2
 	pkgdesc = package_pkg2
-	arch = x86_64_ps4
