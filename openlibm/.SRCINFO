@@ -1,0 +1,29 @@
+pkgbase = openlibm
+	pkgdesc = Standalone implementation of C mathematical functions
+	pkgver = 0.8.6
+	pkgrel = 1
+	url = https://openlibm.org/
+	arch = x86_64_ps4
+	arch = x86_64_ps5
+	license = MIT
+	makedepends = clang
+	makedepends = llvm
+	makedepends = lld
+	makedepends = cmake
+	source = https://github.com/JuliaMath/openlibm/archive/refs/tags/v0.8.6.tar.gz
+	sha256sums = 347998968cfeb2f9b91de6a8e85d2ba92dec0915d53500a4bc483e056f85b94c
+	makedepends_x86_64_ps4 = ps4-homebrew-sdk
+	makedepends_x86_64_ps5 = ps5-payload-sdk
+
+pkgname = ps4-homebrew-openlibm
+	arch = x86_64_ps4
+	groups = ps4-homebrew-dev
+	options = !strip
+	options = staticlibs
+
+pkgname = ps5-payload-openlibm
+	arch = x86_64_ps5
+	groups = ps5-payload-dev
+	options = !strip
+	options = libtool
+	options = staticlibs
