@@ -10,10 +10,10 @@ arch=(x86_64_ps4 x86_64_ps5)
 url='http://www.zlib.net/'
 license=(Zlib)
 source=("https://github.com/madler/$pkgbase/releases/download/v$pkgver/$pkgbase-$pkgver.tar.gz")
-sha256sums=('02dd159783677a749c04adbdd02b55b8a2bcc7e054f51b76b549199a916ad584')
-makedepends_x86_64_ps4=('ps4-homebrew-sdk')
-makedepends_x86_64_ps5=('ps5-payload-sdk')
-makedepends=('clang' 'llvm' 'lld')
+sha256sums=(02dd159783677a749c04adbdd02b55b8a2bcc7e054f51b76b549199a916ad584)
+makedepends_x86_64_ps4=(ps4-homebrew-sdk)
+makedepends_x86_64_ps5=(ps5-payload-sdk)
+makedepends=(clang llvm lld)
 
 prepare() {
 	cd $pkgbase-$pkgver/contrib/minizip
@@ -41,7 +41,7 @@ build() {
 
 package_ps4-homebrew-zlib() {
 	arch=(x86_64_ps4)
-	groups=('ps4-homebrew-dev')
+	groups=(ps4-homebrew-dev)
 
 	cd $pkgbase-$pkgver
 
@@ -53,7 +53,7 @@ package_ps4-homebrew-zlib() {
 package_ps4-homebrew-libminizip() {
 	pkgdesc='Mini zip and unzip based on zlib'
 	arch=(x86_64_ps4)
-	groups=('ps4-homebrew-dev')
+	groups=(ps4-homebrew-dev)
 	depends=(ps4-homebrew-zlib)
 
 	cd $pkgbase-$pkgver/contrib/minizip
@@ -65,7 +65,7 @@ package_ps4-homebrew-libminizip() {
 
 package_ps5-payload-zlib() {
 	arch=(x86_64_ps5)
-	groups=('ps5-payload-dev')
+	groups=(ps5-payload-dev)
 
 	cd $pkgbase-$pkgver
 
@@ -78,7 +78,7 @@ package_ps5-payload-zlib() {
 package_ps5-payload-libminizip() {
 	pkgdesc='Mini zip and unzip based on zlib'
 	arch=(x86_64_ps5)
-	groups=('ps5-payload-dev')
+	groups=(ps5-payload-dev)
 	depends=(ps5-payload-zlib)
 
 	cd $pkgbase-$pkgver/contrib/minizip
