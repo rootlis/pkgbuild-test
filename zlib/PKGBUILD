@@ -59,6 +59,7 @@ package_ps4-homebrew-libminizip() {
 	arch=(x86_64_ps4)
 	options=(!strip !libtool staticlibs)
 	groups=('ps4-homebrew-dev')
+	depends=(ps4-homebrew-zlib)
 
 	source "${PS4_HOMEBREW_SDK}/toolchain/orbis.sh"
 	cd $pkgbase-$pkgver/contrib/minizip
@@ -83,6 +84,7 @@ package_ps5-payload-libminizip() {
 	arch=(x86_64_ps5)
 	options=(!strip libtool staticlibs)
 	groups=('ps5-payload-dev')
+	depends=(ps5-payload-zlib)
 
 	source "${PS5_PAYLOAD_SDK}/toolchain/prospero.sh"
 	cd $pkgbase-$pkgver/contrib/minizip
