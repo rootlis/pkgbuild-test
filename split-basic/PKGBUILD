@@ -5,14 +5,14 @@
 
 # Maintainer: Your Name <youremail@domain.com>
 pkgbase=BASE
-pkgname=(pkg1 pkg2)
+pkgname=pkg2
 pkgver=1
-pkgrel=8
+pkgrel=9
 pkgdesc="test description"
 arch=(x86_64 aarch64)
 source=("testfile.txt")
 sha256sums=('5891b5b522d5df086d0ff0b110fbd9d21bb4fc7163af34d08286a2e846f6be03')
-makedepends=(linux-lts)
+makedepends=(linux-lts tree)
 makedepends_x86_64=(ps5-payload-sdk)
 makedepends_aarch64=(ps4-homebrew-sdk)
 
@@ -47,21 +47,6 @@ check() {
 		env | sed 's/^/	/'
 	} | sed 's/^/	/'
 	echo 'check left this here' >from-check.txt
-}
-
-package_pkg1() {
-	pkgdesc="package_pkg1"
-	arch=(aarch64)
-
-	cp $srcdir/PKGBUILD $pkgdir
-	echo 'package_pkg1() sees this:'
-	{
-		echo "pwd: $PWD"
-		tree -C
-		echo 'env:'
-		env | sed 's/^/	/'
-	} | sed 's/^/	/'
-	echo 'package_pkg1 left this here' >from-package_pkg1.txt
 }
 
 package_pkg2() {
