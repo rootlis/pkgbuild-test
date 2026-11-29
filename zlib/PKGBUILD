@@ -23,12 +23,13 @@ prepare() {
 }
 
 build() {
+	cd $pkgbase-$pkgver
+
 	case $CARCH in
 	x86_64_ps4) source "${PS4_HOMEBREW_SDK}/toolchain/orbis.sh" ;;
 	x86_64_ps5) source "${PS5_PAYLOAD_SDK}/toolchain/prospero.sh" ;;
 	esac
 
-	cd $pkgbase-$pkgver
 	./configure --prefix="${PREFIX}" --host=x86_64-pc-freebsd \
 		--enable-static --disable-shared
 	${MAKE}
@@ -42,8 +43,9 @@ package_ps4-homebrew-zlib() {
 	arch=(x86_64_ps4)
 	groups=('ps4-homebrew-dev')
 
-	source "${PS4_HOMEBREW_SDK}/toolchain/orbis.sh"
 	cd $pkgbase-$pkgver
+
+	source "${PS4_HOMEBREW_SDK}/toolchain/orbis.sh"
 
 	${MAKE} install DESTDIR="${pkgdir}/${SYSROOT}"
 }
@@ -54,8 +56,9 @@ package_ps4-homebrew-libminizip() {
 	groups=('ps4-homebrew-dev')
 	depends=(ps4-homebrew-zlib)
 
-	source "${PS4_HOMEBREW_SDK}/toolchain/orbis.sh"
 	cd $pkgbase-$pkgver/contrib/minizip
+
+	source "${PS4_HOMEBREW_SDK}/toolchain/orbis.sh"
 
 	${MAKE} install DESTDIR="${pkgdir}/${SYSROOT}"
 }
@@ -64,8 +67,9 @@ package_ps5-payload-zlib() {
 	arch=(x86_64_ps5)
 	groups=('ps5-payload-dev')
 
-	source "${PS5_PAYLOAD_SDK}/toolchain/prospero.sh"
 	cd $pkgbase-$pkgver
+
+	source "${PS5_PAYLOAD_SDK}/toolchain/prospero.sh"
 
 	${MAKE} install DESTDIR="${pkgdir}/${PS5_SYSROOT}"
 	${PS5_CROSS_FIX_ROOT} "${pkgdir}/${PS5_SYSROOT}/${PREFIX}"
@@ -77,8 +81,9 @@ package_ps5-payload-libminizip() {
 	groups=('ps5-payload-dev')
 	depends=(ps5-payload-zlib)
 
-	source "${PS5_PAYLOAD_SDK}/toolchain/prospero.sh"
 	cd $pkgbase-$pkgver/contrib/minizip
+
+	source "${PS5_PAYLOAD_SDK}/toolchain/prospero.sh"
 
 	${MAKE} install DESTDIR="${pkgdir}/${PS5_SYSROOT}"
 	${PS5_CROSS_FIX_ROOT} "${pkgdir}/${PS5_SYSROOT}/${PREFIX}"
