@@ -1,3 +1,4 @@
+# Maintainer: Matthew Vanek <matt@rootless.net>
 pkgbase=openlibm
 pkgname=(ps4-homebrew-$pkgbase ps5-payload-$pkgbase)
 pkgver=0.8.6
@@ -6,7 +7,7 @@ pkgdesc='Standalone implementation of C mathematical functions'
 arch=(x86_64_ps4 x86_64_ps5)
 url='https://openlibm.org/'
 license=(MIT)
-source=("https://github.com/JuliaMath/$pkgbase/archive/refs/tags/v$pkgver.tar.gz")
+source=("$pkgbase-$pkgver.tar.gz::https://github.com/JuliaMath/$pkgbase/archive/refs/tags/v$pkgver.tar.gz")
 sha256sums=('347998968cfeb2f9b91de6a8e85d2ba92dec0915d53500a4bc483e056f85b94c')
 makedepends_x86_64_ps4=('ps4-homebrew-sdk')
 makedepends_x86_64_ps5=('ps5-payload-sdk')
