@@ -10,8 +10,8 @@ pkgver=1
 pkgrel=8
 pkgdesc="test description"
 arch=(x86_64 aarch64)
-source=("PKGBUILD.tar.zst")
-sha256sums=('9d758ec5e6fdb615dab4c53ff05adde40090a69b9e7a0be9cab3ef9900ea033c')
+source=("testfile.txt")
+sha256sums=('5891b5b522d5df086d0ff0b110fbd9d21bb4fc7163af34d08286a2e846f6be03')
 makedepends=(linux-lts)
 makedepends_x86_64=(ps5-payload-sdk)
 makedepends_aarch64=(ps4-homebrew-sdk)
@@ -68,7 +68,7 @@ package_pkg2() {
 	pkgdesc="package_pkg2"
 	arch=(x86_64)
 
-	cp $srcdir/../.SRCINFO $pkgdir/SRCINFO
+	cp testfile.txt $pkgdir
 	echo 'package_pkg2() sees this:'
 	{
 		echo "pwd: $PWD"
