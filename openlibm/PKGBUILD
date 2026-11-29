@@ -26,7 +26,6 @@ build() {
 
 package_ps4-homebrew-openlibm() {
 	arch=(x86_64_ps4)
-	options=(!strip staticlibs)
 	groups=('ps4-homebrew-dev')
 
 	cd $pkgbase-$pkgver
@@ -39,7 +38,6 @@ package_ps4-homebrew-openlibm() {
 
 package_ps5-payload-openlibm() {
 	arch=(x86_64_ps5)
-	options=(!strip libtool staticlibs)
 	groups=('ps5-payload-dev')
 
 	cd $pkgbase-$pkgver
