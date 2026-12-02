@@ -1,6 +1,6 @@
 pkgname=ps4-homebrew-sdk-git
 pkgver=0.8.4.r1.g848af7d
-pkgrel=9
+pkgrel=10
 pkgdesc="An SDK for PS4 homebrew"
 arch=(any)
 license=(GPL-3.0-or-later)

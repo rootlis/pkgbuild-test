@@ -1,7 +1,7 @@
 pkgbase = ps4-homebrew-sdk-git
 	pkgdesc = An SDK for PS4 homebrew
 	pkgver = 0.8.4.r1.g848af7d
-	pkgrel = 8
+	pkgrel = 10
 	url = https://github.com/ps4-homebrew-dev/sdk
 	arch = any
 	groups = ps4-homebrew-dev
@@ -15,7 +15,7 @@ pkgbase = ps4-homebrew-sdk-git
 	options = !strip
 	options = staticlibs
 	options = !buildflags
-	source = git+https://github.com/ps4-homebrew-dev/sdk.git
+	source = ps4-homebrew-sdk-git::git+https://github.com/ps4-homebrew-dev/sdk.git
 	sha256sums = SKIP
 
 pkgname = ps4-homebrew-sdk-git
