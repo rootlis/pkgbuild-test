@@ -1,7 +1,7 @@
 pkgbase=libcxx18
 pkgname=ps5-payload-libcxx
 pkgver=18.1.8
-pkgrel=3
+pkgrel=4
 pkgdesc='LLVM C++ Standard Library'
 arch=(x86_64_ps5)
 url='https://libcxx.llvm.org'
