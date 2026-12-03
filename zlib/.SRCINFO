@@ -1,7 +1,7 @@
 pkgbase = zlib
 	pkgdesc = Deflate compression method library
 	pkgver = 1.4
-	pkgrel = 4
+	pkgrel = 5
 	url = http://www.zlib.net/
 	arch = x86_64_ps4
 	arch = x86_64_ps5
@@ -17,29 +17,19 @@ pkgbase = zlib
 pkgname = ps4-homebrew-zlib
 	arch = x86_64_ps4
 	groups = ps4-homebrew-dev
-	options = !strip
-	options = !libtool
-	options = staticlibs
+
+pkgname = ps5-payload-zlib
+	arch = x86_64_ps5
+	groups = ps5-payload-dev
 
 pkgname = ps4-homebrew-libminizip
 	pkgdesc = Mini zip and unzip based on zlib
 	arch = x86_64_ps4
 	groups = ps4-homebrew-dev
-	options = !strip
-	options = !libtool
-	options = staticlibs
-
-pkgname = ps5-payload-zlib
-	arch = x86_64_ps5
-	groups = ps5-payload-dev
-	options = !strip
-	options = libtool
-	options = staticlibs
+	depends = ps4-homebrew-zlib
 
 pkgname = ps5-payload-libminizip
 	pkgdesc = Mini zip and unzip based on zlib
 	arch = x86_64_ps5
 	groups = ps5-payload-dev
-	options = !strip
-	options = libtool
-	options = staticlibs
+	depends = ps5-payload-zlib
