@@ -1,7 +1,7 @@
 pkgbase=libcxx18
 pkgname=ps5-payload-libcxx
 pkgver=18.1.8
-pkgrel=4
+pkgrel=5
 pkgdesc='LLVM C++ Standard Library'
 arch=(x86_64_ps5)
 url='https://libcxx.llvm.org'
@@ -18,7 +18,7 @@ build() {
 	source "${PS5_PAYLOAD_SDK}/toolchain/prospero.sh"
 
 	${CMAKE} -S runtimes -B build \
-		-DCMAKE_INSTALL_PREFIX="${PREFIX}" \
+		-DCMAKE_INSTALL_PREFIX="${PS5_SYSROOT}" \
 		-DCMAKE_BUILD_TYPE=Release \
 		-DCMAKE_CXX_FLAGS="-nostdlib++" \
 		-DLLVM_ENABLE_RUNTIMES="libunwind;libcxxabi;libcxx" \
@@ -49,5 +49,5 @@ package() {
 
 	source "${PS5_PAYLOAD_SDK}/toolchain/prospero.sh"
 
-	${MAKE} -C build install DESTDIR="${pkgdir}/${PS5_SYSROOT}"
+	${MAKE} -C build install DESTDIR="${pkgdir}"
 }
