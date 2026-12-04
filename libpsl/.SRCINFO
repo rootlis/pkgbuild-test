@@ -1,0 +1,27 @@
+pkgbase = libpsl
+	pkgdesc = Public Suffix List library
+	pkgver = 0.21.5
+	pkgrel = 1
+	url = https://github.com/rockdaboot/libpsl
+	arch = x86_64_ps4
+	arch = x86_64_ps5
+	license = MIT
+	makedepends = git
+	makedepends = clang
+	makedepends = llvm
+	makedepends = lld
+	options = !strip
+	options = libtool
+	options = staticlibs
+	source = https://github.com/rockdaboot/libpsl/releases/download/0.21.5/libpsl-0.21.5.tar.gz
+	sha256sums = 1dcc9ceae8b128f3c0b3f654decd0e1e891afc6ff81098f227ef260449dae208
+	makedepends_x86_64_ps4 = ps4-homebrew-sdk
+	makedepends_x86_64_ps5 = ps5-payload-sdk
+
+pkgname = ps4-homebrew-libpsl
+	arch = x86_64_ps4
+	groups = ps4-homebrew-dev
+
+pkgname = ps5-payload-libpsl
+	arch = x86_64_ps5
+	groups = ps5-payload-dev

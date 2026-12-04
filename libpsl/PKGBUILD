@@ -1,0 +1,52 @@
+pkgbase=libpsl
+pkgname=(ps4-homebrew-libpsl ps5-payload-libpsl)
+pkgver=0.21.5
+pkgrel=1
+pkgdesc='Public Suffix List library'
+url='https://github.com/rockdaboot/libpsl'
+arch=(x86_64_ps4 x86_64_ps5)
+license=('MIT')
+source=("$url/releases/download/$pkgver/$pkgbase-$pkgver.tar.gz")
+sha256sums=('1dcc9ceae8b128f3c0b3f654decd0e1e891afc6ff81098f227ef260449dae208')
+options=(!strip libtool staticlibs)
+makedepends_x86_64_ps4=('ps4-homebrew-sdk')
+makedepends_x86_64_ps5=('ps5-payload-sdk')
+makedepends=('git' 'clang' 'llvm' 'lld')
+
+build() {
+	cd $pkgbase-$pkgver
+
+	case $CARCH in
+	x86_64_ps4) source "${PS4_HOMEBREW_SDK}/toolchain/orbis.sh" ;;
+	x86_64_ps5) source "${PS5_PAYLOAD_SDK}/toolchain/prospero.sh" ;;
+	esac
+
+	./configure --prefix="${PREFIX}" --host=x86_64-pc-freebsd \
+		--enable-static --disable-shared \
+		--disable-nls --disable--gtk-doc-html
+	${MAKE}
+}
+
+package_ps4-homebrew-libpsl() {
+	arch=(x86_64_ps4)
+	groups=('ps4-homebrew-dev')
+
+	cd $pkgbase-$pkgver
+
+	source "${PS4_HOMEBREW_SDK}/toolchain/orbis.sh"
+
+	export
+	${MAKE} install DESTDIR="${pkgdir}/${SYSROOT}"
+}
+
+package_ps5-payload-libpsl() {
+	arch=(x86_64_ps5)
+	groups=('ps5-payload-dev')
+
+	cd $pkgbase-$pkgver
+
+	source "${PS5_PAYLOAD_SDK}/toolchain/prospero.sh"
+
+	${MAKE} install DESTDIR="${pkgdir}/${PS5_SYSROOT}"
+	${PS5_CROSS_FIX_ROOT} "${pkgdir}/${PS5_SYSROOT}/${PREFIX}"
+}
