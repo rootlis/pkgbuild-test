@@ -1,0 +1,29 @@
+pkgbase = curl
+	pkgdesc = An URL retrieval utility and library
+	pkgver = 8.18.0
+	pkgrel = 1
+	url = https://curl.haxx.se
+	arch = x86_64_ps4
+	arch = x86_64_ps5
+	license = curl
+	makedepends = clang
+	makedepends = llvm
+	makedepends = lld
+	source = https://curl.haxx.se/download/curl-8.18.0.tar.xz
+	sha256sums = 40df79166e74aa20149365e11ee4c798a46ad57c34e4f68fd13100e2c9a91946
+	depends_x86_64_ps4 = ps4-homebrew-zlib
+	depends_x86_64_ps4 = ps4-homebrew-openssl
+	makedepends_x86_64_ps4 = ps4-homebrew-sdk
+	makedepends_x86_64_ps4 = ps4-homebrew-libpsl
+	depends_x86_64_ps5 = ps5-payload-zlib
+	depends_x86_64_ps5 = ps5-payload-openssl
+	makedepends_x86_64_ps5 = ps5-payload-sdk
+	makedepends_x86_64_ps5 = ps5-payload-libpsl
+
+pkgname = ps4-homebrew-curl
+	arch = x86_64_ps4
+	groups = ps4-homebrew-dev
+
+pkgname = ps5-payload-curl
+	arch = x86_64_ps5
+	groups = ps5-payload-dev

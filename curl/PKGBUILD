@@ -1,0 +1,78 @@
+pkgbase=curl
+pkgname=(ps4-homebrew-$pkgbase ps5-payload-$pkgbase)
+pkgver=8.18.0
+pkgrel=1
+pkgdesc='An URL retrieval utility and library'
+arch=(x86_64_ps4 x86_64_ps5)
+url='https://curl.haxx.se'
+license=('curl')
+source=("$url/download/$pkgbase-$pkgver.tar.xz")
+sha256sums=('40df79166e74aa20149365e11ee4c798a46ad57c34e4f68fd13100e2c9a91946')
+depends_x86_64_ps4=('ps4-homebrew-zlib' 'ps4-homebrew-openssl')
+depends_x86_64_ps5=('ps5-payload-zlib' 'ps5-payload-openssl')
+makedepends_x86_64_ps4=('ps4-homebrew-sdk' 'ps4-homebrew-libpsl')
+makedepends_x86_64_ps5=('ps5-payload-sdk' 'ps5-payload-libpsl')
+makedepends=('clang' 'llvm' 'lld')
+
+prepare() {
+	cd $pkgbase-$pkgver
+
+	sed -i 's|define USE_XATTR| |g' src/tool_xattr.h
+	case $CARCH in
+	x86_64_ps5) sed -i 's|hg.mozilla.org|hg-edge.mozilla.org|g' \
+		scripts/mk-ca-bundle.pl ;;
+	esac
+	autoreconf -fi
+}
+
+build() {
+	cd $pkgbase-$pkgver
+
+	case $CARCH in
+	x86_64_ps4) source "${PS4_HOMEBREW_SDK}/toolchain/orbis.sh" ;;
+	x86_64_ps5) source "${PS5_PAYLOAD_SDK}/toolchain/prospero.sh" ;;
+	esac
+
+	# Fetch CA bundle
+	./scripts/mk-ca-bundle.pl
+
+	./configure --prefix="${PREFIX}" --host=x86_64-pc-freebsd \
+		--enable-static --disable-shared \
+		--with-openssl \
+		--with-ca-bundle="${PREFIX}/etc/ca-bundle.crt" \
+		--disable-docs
+	${MAKE}
+}
+
+package_ps4-homebrew-curl() {
+	arch=(x86_64_ps4)
+	groups=('ps4-homebrew-dev')
+
+	cd $pkgbase-$pkgver
+
+	source "${PS4_HOMEBREW_SDK}/toolchain/orbis.sh"
+
+	${MAKE} install DESTDIR="${pkgdir}/${SYSROOT}"
+
+	mkdir -p "${pkgdir}/${SYSROOT}/${PREFIX}/etc"
+	cp ca-bundle.crt "${pkgdir}/${SYSROOT}/${PREFIX}/etc"
+}
+
+package_ps5-payload-curl() {
+	arch=(x86_64_ps5)
+	groups=('ps5-payload-dev')
+
+	cd $pkgbase-$pkgver
+
+	source "${PS5_PAYLOAD_SDK}/toolchain/prospero.sh"
+
+	${MAKE} install DESTDIR="${pkgdir}/${PS5_SYSROOT}"
+	${PS5_CROSS_FIX_ROOT} "${pkgdir}/${PS5_SYSROOT}/${PREFIX}"
+
+	mkdir -p "${pkgdir}/${PS5_SYSROOT}/${PREFIX}/etc"
+	cp ca-bundle.crt "${pkgdir}/${PS5_SYSROOT}/${PREFIX}/etc"
+
+	mkdir -p "${pkgdir}/${PS5_PAYLOAD_SDK}/bin"
+	ln -s "../target/${PREFIX}/bin/curl-config" \
+		"${pkgdir}/${PS5_PAYLOAD_SDK}/bin/prospero-curl-config"
+}
