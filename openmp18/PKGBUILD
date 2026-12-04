@@ -1,6 +1,7 @@
+pkgbase=openmp18
 pkgname=ps5-payload-openmp
 pkgver=18.1.8
-pkgrel=2
+pkgrel=3
 pkgdesc="LLVM OpenMP Runtime Library"
 arch=(x86_64_ps5)
 url="https://openmp.llvm.org/"
