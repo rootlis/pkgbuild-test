@@ -1,0 +1,5 @@
+[openmp15]
+source = "git"
+git = "https://github.com/llvm/llvm-project.git"
+include_regex = 'llvmorg-15\.[0-9]+\.[0-9]+'
+prefix = "llvmorg-"
