@@ -1,0 +1,4 @@
+[libsmb2]
+source = "git"
+git = "https://github.com/sahlberg/libsmb2.git"
+prefix = "v"

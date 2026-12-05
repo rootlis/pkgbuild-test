@@ -1,0 +1,4 @@
+[ps5-payload-sdk-git]
+source = "git"
+git = "https://github.com/ps5-payload-dev/sdk.git"
+prefix = "v"

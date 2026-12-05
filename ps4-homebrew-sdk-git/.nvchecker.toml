@@ -1,0 +1,4 @@
+[ps4-homebrew-sdk-git]
+source = "git"
+git = "https://github.com/ps4-homebrew-dev/sdk.git"
+prefix = "v"

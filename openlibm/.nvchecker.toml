@@ -1,0 +1,4 @@
+[openlibm]
+source = "git"
+git = "https://github.com/JuliaMath/openlibm.git"
+prefix = "v"
