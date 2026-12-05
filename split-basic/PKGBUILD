@@ -7,7 +7,7 @@
 pkgbase=BASE
 pkgname=(pkg1 pkg2)
 pkgver=1
-pkgrel=15
+pkgrel=16
 pkgdesc="test description"
 arch=(x86_64_ps4 x86_64)
 source=(testfile.txt)
