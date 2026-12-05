@@ -1,0 +1,33 @@
+pkgbase=libmicrohttpd
+pkgname=ps5-payload-libmicrohttpd
+pkgver=1.0.1
+pkgrel=1
+pkgdesc='a small C library that is supposed to make it easy to run an HTTP server as part of another application.'
+arch=(x86_64_ps5)
+url="https://www.gnu.org/software/$pkgbase/"
+license=('LGPL')
+source=("https://ftp.gnu.org/gnu/$pkgbase/$pkgbase-$pkgver.tar.gz")
+sha256sums=('a89e09fc9b4de34dde19f4fcb4faaa1ce10299b9908db1132bbfa1de47882b94')
+groups=('ps5-payload-dev')
+makedepends_x86_64_ps5=('ps5-payload-sdk')
+makedepends=('clang' 'llvm' 'lld')
+
+build() {
+	cd $pkgbase-$pkgver
+
+	source "${PS5_PAYLOAD_SDK}/toolchain/prospero.sh"
+
+	./configure --prefix="${PREFIX}" --host=x86_64-pc-freebsd \
+		--enable-static --disable-shared --disable-doc \
+		--disable-curl --disable-examples
+	${MAKE}
+}
+
+package_ps5-payload-libmicrohttpd() {
+	cd $pkgbase-$pkgver
+
+	source "${PS5_PAYLOAD_SDK}/toolchain/prospero.sh"
+
+	${MAKE} install DESTDIR="${pkgdir}/${PS5_SYSROOT}"
+	${PS5_CROSS_FIX_ROOT} "${pkgdir}/${PS5_SYSROOT}/${PREFIX}"
+}
