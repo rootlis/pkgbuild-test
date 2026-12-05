@@ -4,10 +4,10 @@
 # If it is unknown, then please put 'unknown'.
 
 # Maintainer: Your Name <youremail@domain.com>
-pkgbase=BASE
+pkgbase=split-basic
 pkgname=(pkg1 pkg2)
 pkgver=1
-pkgrel=18
+pkgrel=19
 pkgdesc="test description"
 arch=(x86_64_ps4 x86_64)
 source=(testfile.txt)

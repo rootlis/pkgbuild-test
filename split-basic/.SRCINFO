@@ -1,7 +1,7 @@
-pkgbase = BASE
+pkgbase = split-basic
 	pkgdesc = test description
 	pkgver = 1
-	pkgrel = 18
+	pkgrel = 19
 	arch = x86_64_ps4
 	arch = x86_64
 	makedepends = linux-lts
