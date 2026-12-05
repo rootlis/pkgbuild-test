@@ -4,7 +4,7 @@ pkgname=(
 	ps4-homebrew-libminizip	ps5-payload-libminizip
 )
 pkgver=1.4
-pkgrel=14
+pkgrel=15
 pkgdesc='Deflate compression method library'
 arch=(x86_64_ps4 x86_64_ps5)
 url='http://www.zlib.net/'
