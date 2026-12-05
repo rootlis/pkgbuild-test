@@ -1,0 +1,25 @@
+pkgbase = libsmb2
+	pkgdesc = SMB2/3 userspace client
+	pkgver = 6.2
+	pkgrel = 1
+	url = https://github.com/sahlberg/libsmb2
+	arch = x86_64_ps4
+	arch = x86_64_ps5
+	license = GPL
+	makedepends = git
+	makedepends = clang
+	makedepends = llvm
+	makedepends = lld
+	makedepends = cmake
+	source = https://github.com/sahlberg/libsmb2/archive/refs/tags/libsmb2-6.2.tar.gz
+	sha256sums = 8e1f9efc6b2e0f6546f0fe121ac0ddf4fc2f0908ae5a6bd1f185be7c9e0bcbb3
+	makedepends_x86_64_ps4 = ps4-homebrew-sdk
+	makedepends_x86_64_ps5 = ps5-payload-sdk
+
+pkgname = ps4-homebrew-libsmb2
+	arch = x86_64_ps4
+	groups = ps4-homebrew-dev
+
+pkgname = ps5-payload-libsmb2
+	arch = x86_64_ps5
+	groups = ps5-payload-dev
