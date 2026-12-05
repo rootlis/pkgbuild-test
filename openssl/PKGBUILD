@@ -10,7 +10,7 @@ source=("https://github.com/openssl/${pkgbase}/releases/download/${pkgbase}-${pk
 sha256sums=('c53a47e5e441c930c3928cf7bf6fb00e5d129b630e0aa873b08258656e7345ec')
 makedepends_x86_64_ps4=('ps4-homebrew-sdk')
 makedepends_x86_64_ps5=('ps5-payload-sdk')
-makedepends+=('clang' 'llvm' 'lld')
+makedepends=('clang' 'llvm' 'lld')
 
 build() {
 	cd $pkgbase-$pkgver

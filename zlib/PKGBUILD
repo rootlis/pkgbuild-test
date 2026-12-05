@@ -54,7 +54,7 @@ package_ps4-homebrew-libminizip() {
 	pkgdesc='Mini zip and unzip based on zlib'
 	arch=(x86_64_ps4)
 	groups=(ps4-homebrew-dev)
-	depends=(ps4-homebrew-zlib)
+	depends=(ps4-homebrew-$pkgbase)
 
 	cd $pkgbase-$pkgver/contrib/minizip
 
@@ -79,7 +79,7 @@ package_ps5-payload-libminizip() {
 	pkgdesc='Mini zip and unzip based on zlib'
 	arch=(x86_64_ps5)
 	groups=(ps5-payload-dev)
-	depends=(ps5-payload-zlib)
+	depends=(ps5-payload-$pkgbase)
 
 	cd $pkgbase-$pkgver/contrib/minizip
 
