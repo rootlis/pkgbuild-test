@@ -7,7 +7,7 @@
 pkgbase=split-basic
 pkgname=(pkg1 pkg2)
 pkgver=1
-pkgrel=22
+pkgrel=23
 pkgdesc="test description"
 arch=(x86_64_ps4 x86_64)
 source=(testfile.txt)
@@ -51,7 +51,7 @@ check() {
 package_pkg1() {
 	pkgdesc="package_pkg1"
 
-	cp testfile.txt $pkgdir
+	cp testfile.txt $pkgdir/testfile_from_pkg1.txt
 	echo 'package_pkg1() sees this:'
 	{
 		echo "pwd: $PWD"
@@ -66,7 +66,7 @@ package_pkg2() {
 	arch=(any)
 	pkgdesc="package_pkg2"
 
-	cp testfile.txt $pkgdir
+	cp testfile.txt $pkgdir/testfile_from_pkg2.txt
 	echo 'package_pkg2() sees this:'
 	{
 		echo "pwd: $PWD"
