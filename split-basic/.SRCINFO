@@ -1,14 +1,18 @@
 pkgbase = BASE
 	pkgdesc = test description
 	pkgver = 1
-	pkgrel = 14
+	pkgrel = 15
 	arch = x86_64_ps4
-	arch = aarch64
+	arch = x86_64
 	makedepends = linux-lts
 	makedepends = tree
 	source = testfile.txt
 	sha256sums = 5891b5b522d5df086d0ff0b110fbd9d21bb4fc7163af34d08286a2e846f6be03
-	makedepends_aarch64 = ps4-homebrew-sdk
+	makedepends_x86_64 = ps5-payload-sdk
+
+pkgname = pkg1
+	pkgdesc = package_pkg1
 
 pkgname = pkg2
 	pkgdesc = package_pkg2
+	arch = any

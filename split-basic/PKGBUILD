@@ -5,11 +5,11 @@
 
 # Maintainer: Your Name <youremail@domain.com>
 pkgbase=BASE
-pkgname=pkg2
+pkgname=(pkg1 pkg2)
 pkgver=1
-pkgrel=14
+pkgrel=15
 pkgdesc="test description"
-arch=(x86_64_ps4 aarch64)
+arch=(x86_64_ps4 x86_64)
 source=(testfile.txt)
 sha256sums=('5891b5b522d5df086d0ff0b110fbd9d21bb4fc7163af34d08286a2e846f6be03')
 makedepends=(linux-lts tree)
@@ -48,8 +48,22 @@ check() {
 	} | sed 's/^/	/'
 	echo 'check left this here' >from-check.txt
 }
+package_pkg1() {
+	pkgdesc="package_pkg1"
+
+	cp testfile.txt $pkgdir
+	echo 'package_pkg1() sees this:'
+	{
+		echo "pwd: $PWD"
+		tree -C
+		echo 'env:'
+		env | sed 's/^/	/'
+	} | sed 's/^/	/'
+	echo 'package_pkg1 left this here' >from-package_pkg1.txt
+}
 
 package_pkg2() {
+	arch=(any)
 	pkgdesc="package_pkg2"
 
 	cp testfile.txt $pkgdir
