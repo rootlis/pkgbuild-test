@@ -1,0 +1,73 @@
+pkgbase=libmicrodns
+pkgname=(ps4-homebrew-libmicrodns ps5-payload-libmicrodns)
+pkgver=0.2.0.r30.g02ad4cb
+pkgrel=1
+pkgdesc='Minimal mDNS resolver library'
+url="https://github.com/videolabs/$pkgbase"
+arch=(x86_64_ps4 x86_64_ps5)
+license=('LGPL2.1')
+source=(
+	"git+$url.git"
+	'add-SO_REUSEPORT-for-multicast-compatibility.patch'
+	'avoid-using-MCAST_JOIN_GROUP-when-possible.patch'
+)
+sha256sums=(
+	'SKIP'
+	'9ebb9595285af04493b7ffa613908dd37d510dcca7a2e3bd7caa513b8f4077b3'
+	'df7b6e071926570d43401a532e679347fcb73a30c00f8143cb0c405d147cca48'
+)
+
+makedepends_x86_64_ps4=('ps4-homebrew-sdk')
+makedepends_x86_64_ps5=('ps5-payload-sdk')
+makedepends=('meson' 'git' 'clang' 'llvm' 'lld')
+
+prepare() {
+	cd $pkgbase
+
+	patch -p1 < ../add-SO_REUSEPORT-for-multicast-compatibility.patch
+	patch -p1 < ../avoid-using-MCAST_JOIN_GROUP-when-possible.patch
+}
+
+pkgver() {
+	git -C $pkgbase describe --tags --long \
+	| sed 's/^[^0-9]*//; s/\([^-]*-g\)/r\1/; s/-/./g'
+}
+
+build() {
+	cd $pkgbase
+
+	case $CARCH in
+	x86_64_ps4)
+		source "${PS4_HOMEBREW_SDK}/toolchain/orbis.sh"
+		${MESON} setup --prefix="${PREFIX}" builddir
+		;;
+	x86_64_ps5)
+		source "${PS5_PAYLOAD_SDK}/toolchain/prospero.sh"
+		${MESON} setup builddir
+		;;
+	esac
+
+	${MESON} compile -vC builddir
+}
+
+package_ps4-homebrew-libmicrodns() {
+	arch=(x86_64_ps4)
+	groups=('ps4-homebrew-dev')
+
+	cd $pkgbase
+
+	source "${PS4_HOMEBREW_SDK}/toolchain/orbis.sh"
+
+	${MESON} install -C builddir --destdir "${pkgdir}/${SYSROOT}"
+}
+
+package_ps5-payload-libmicrodns() {
+	arch=(x86_64_ps5)
+	groups=('ps5-payload-dev')
+
+	cd $pkgbase
+
+	source "${PS5_PAYLOAD_SDK}/toolchain/prospero.sh"
+
+	${MESON} install -C builddir --destdir "${pkgdir}/${PS5_SYSROOT}"
+}
