@@ -49,7 +49,7 @@ build() {
 	${MESON} compile -vC builddir
 }
 
-package_ps4-homebrew-libmicrodns() {
+package_ps4-homebrew-libmicrodns-git() {
 	arch=(x86_64_ps4)
 	groups=('ps4-homebrew-dev')
 
@@ -60,7 +60,7 @@ package_ps4-homebrew-libmicrodns() {
 	${MESON} install -C builddir --destdir "${pkgdir}/${SYSROOT}"
 }
 
-package_ps5-payload-libmicrodns() {
+package_ps5-payload-libmicrodns-git() {
 	arch=(x86_64_ps5)
 	groups=('ps5-payload-dev')
 
