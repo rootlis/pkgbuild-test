@@ -15,6 +15,8 @@ conflicts=(ps4-homebrew-sdk)
 
 prepare() {
 	export PS4_HOMEBREW_SDK=${PS4_HOMEBREW_SDK:-/opt/ps4-homebrew-sdk}
+	sed -i 's/^export MAKE=gmake$/export MAKE=make/' \
+		"$pkgname/host/toolchain/orbis.sh"
 }
 
 pkgver() {
@@ -28,6 +30,4 @@ build() {
 
 package() {
 	make -C $pkgname install DESTDIR="$pkgdir/$PS4_HOMEBREW_SDK"
-	mkdir -p "$pkgdir"/usr/bin
-	ln -sf /usr/bin/make "$pkgdir"/usr/bin/gmake
 }
