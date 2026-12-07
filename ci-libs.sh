@@ -80,7 +80,7 @@ done
 # Override system pacman.conf to let us install our new packages
 PACMAN_CONF=$(mktemp) && trap 'rm -f -- "$PACMAN_CONF"' EXIT
 {
-	pacman-conf
+	pacman-conf | sed '/^HookDir = \/etc\/pacman\.d\/hooks\/$/d'
 	cat <<-EOF
 		[options]
 		Architecture = $CARCH
