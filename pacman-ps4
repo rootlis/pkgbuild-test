@@ -1,3 +1,0 @@
-#!/bin/bash
-conf="$(dirname "$(realpath "$BASH_SOURCE")")/.config/pacman/pacbrew-staging-x86_64_ps4.conf"
-exec pacman --config "$conf" "$@"

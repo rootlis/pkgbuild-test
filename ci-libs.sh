@@ -1,12 +1,13 @@
 #!/usr/bin/env bash
+set -e
 
 # Unified build script for PS4/PS5 package sources
 # See makepkg(8) for exit codes
 
 cd "$(dirname "$(realpath "${BASH_SOURCE[0]}")")"
 MAKEPKG_LIBRARY=${MAKEPKG_LIBRARY:-/usr/share/makepkg}
+. "$MAKEPKG_LIBRARY/util/error.sh"
 . "$MAKEPKG_LIBRARY/util/message.sh"
-
 
 PKGS_PS4=(
 	ps4-homebrew-sdk-git openlibm zlib libcxx15 openmp15 bzip2 dht
@@ -49,37 +50,56 @@ PKGS_PS5=(
 	websrv # for prospero-websrv-elfldr
 )
 
+# Select environment
 case $CARCH in
 x86_64_ps4)
 	devprefix=ps4-homebrew
-	export PACMAN="$PWD/pacman-ps4"
-	set -- "${PKGS_PS4[@]}"
+	set -- ${PKGS_PS4[@]}
 	;;
 x86_64_ps5)
 	devprefix=ps5-payload
-	export PACMAN="$PWD/pacman-ps5"
-	set -- "${PKGS_PS5[@]}"
+	set -- ${PKGS_PS5[@]}
 	;;
 *)
 	error 'Invalid CARCH %s' $CARCH
 	plainerr 'usage: CARCH=(x86_64_ps4|x86_64_ps5) %s' "$0"
-	exit 12
+	exit $E_INVALID_OPTION
 esac
 
+# Filter out missing PKGBUILDs
 for PKG do
 	shift
-	[ -f $PKG/PKGBUILD ] && set -- $@ $PKG || invalid+=($PKG)
+	[ -r $PKG/PKGBUILD ] && set -- $@ $PKG || invalid+=($PKG)
 done
 [ ${#invalid[@]} -gt 0 ] && {
 	error 'Package source not found for:'
 	plainerr '%s' ${invalid[@]}
-	#exit 12
+	#exit $E_PKGBUILD_ERROR
 }
 
-sudo "$PACMAN" -R --noconfirm $devprefix-dev
+# Override system pacman.conf to let us install our new packages
+PACMAN_CONF=$(mktemp) && trap 'rm -f -- "$PACMAN_CONF"' EXIT
+{
+	pacman-conf
+	cat <<-EOF
+		[options]
+		Architecture = $CARCH
+		LocalFileSigLevel = PackageOptional
+	EOF
+} >"$PACMAN_CONF"
 
-set -e
-for PKG do makepkg \
+# Smuggle pacman.conf into makepkg calls to `pacman`
+sudopacman-withconf() {
+	local pacman=$1
+	shift
+	sudo "$pacman" --config "$PACMAN_CONF" "$@"
+}
+export -f sudopacman-withconf
+export PACMAN_CONF
+
+# Rebuild all
+sudo pacman -R --noconfirm $devprefix-dev || true
+for PKG do makepkg -D $PKG \
 	--config "$PWD/.config/makepkg/$CARCH.conf" \
 	--force \
 	--clean \
@@ -87,5 +107,5 @@ for PKG do makepkg \
 	--install \
 	--noconfirm \
 	--nodeps \
-	--dir $PKG
+	PACMAN_AUTH=sudopacman-withconf
 done
