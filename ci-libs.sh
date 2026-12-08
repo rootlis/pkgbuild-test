@@ -80,7 +80,9 @@ done
 # Override system pacman.conf to let us install our new packages
 PACMAN_CONF=$(mktemp) && trap 'rm -f -- "$PACMAN_CONF"' EXIT
 {
-	pacman-conf | sed '/^HookDir = \/etc\/pacman\.d\/hooks\/$/d'
+	pacman-conf \
+	| sed '/^HookDir = \/etc\/pacman\.d\/hooks\/$/d;
+		/^GPGDir = \/etc\/pacman\.d\/gnupg\/$/d'
 	cat <<-EOF
 		[options]
 		Architecture = $CARCH
