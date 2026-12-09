@@ -1,7 +1,7 @@
 pkgbase=libcxx15
 pkgname=ps4-homebrew-libcxx
 pkgver=15.0.7
-pkgrel=2
+pkgrel=3
 pkgdesc='LLVM C++ Standard Library'
 arch=(x86_64_ps4)
 url='https://libcxx.llvm.org'
