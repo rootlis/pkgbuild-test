@@ -1,7 +1,7 @@
 pkgbase = ps4-homebrew-sdk-git
 	pkgdesc = An SDK for PS4 homebrew
-	pkgver = 0.8.4.r1.g848af7d
-	pkgrel = 11
+	pkgver = 0.9.r0.g01535ba
+	pkgrel = 1
 	url = https://github.com/ps4-homebrew-dev/sdk
 	arch = any
 	groups = ps4-homebrew-dev
