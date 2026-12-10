@@ -1,7 +1,7 @@
 pkgbase=openssl
 pkgname=(ps4-homebrew-$pkgbase ps5-payload-$pkgbase)
 pkgver=3.5.2
-pkgrel=2
+pkgrel=3
 pkgdesc='The Open Source toolkit for Secure Sockets Layer and Transport Layer Security'
 url='https://www.openssl.org'
 license=('Apache-2.0')
