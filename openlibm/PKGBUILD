@@ -2,7 +2,7 @@
 pkgbase=openlibm
 pkgname=(ps4-homebrew-$pkgbase ps5-payload-$pkgbase)
 pkgver=0.8.6
-pkgrel=3
+pkgrel=4
 pkgdesc='Standalone implementation of C mathematical functions'
 arch=(x86_64_ps4 x86_64_ps5)
 url='https://openlibm.org/'
