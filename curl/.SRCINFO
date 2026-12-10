@@ -1,7 +1,7 @@
 pkgbase = curl
 	pkgdesc = An URL retrieval utility and library
 	pkgver = 8.18.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://curl.haxx.se
 	arch = x86_64_ps4
 	arch = x86_64_ps5
