@@ -1,5 +1,5 @@
 pkgname=ps4-homebrew-sdk-git
-pkgver=0.9.r0.g01535ba
+pkgver=0.9.r5.g987066c
 pkgrel=1
 pkgdesc="An SDK for PS4 homebrew"
 arch=(any)
