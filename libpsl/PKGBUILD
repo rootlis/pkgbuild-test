@@ -1,7 +1,7 @@
 pkgbase=libpsl
 pkgname=(ps4-homebrew-$pkgbase ps5-payload-$pkgbase)
 pkgver=0.21.5
-pkgrel=1
+pkgrel=2
 pkgdesc='Public Suffix List library'
 url='https://github.com/rockdaboot/libpsl'
 arch=(x86_64_ps4 x86_64_ps5)
