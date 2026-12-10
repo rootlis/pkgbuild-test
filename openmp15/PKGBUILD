@@ -1,7 +1,7 @@
 pkgbase=openmp15
 pkgname=ps4-homebrew-openmp
 pkgver=15.0.7
-pkgrel=3
+pkgrel=4
 pkgdesc="LLVM OpenMP Runtime Library"
 arch=(x86_64_ps4)
 url="https://openmp.llvm.org/"
