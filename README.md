@@ -5,21 +5,24 @@ sources.
 
 ## Usage
 
-You can build & install these packages a couple ways, depending on your
-operating system.
+Setup depends on your use case:
 
-The big catch: cross-compiled packages have the special architectures
-`x86_64_ps4` and `x86_64_ps5`. To install them with `pacman -U` or
-`pacman -S`, add the following to your `pacman.conf`:
+### Binary repo (repos.rootless.net)
+
+Cross-compiled packages have the special architectures `x86_64_ps4` and
+`x86_64_ps5`. To install them with `pacman -S`, add the following to
+your `pacman.conf`:
 
 ```
 [options]
 Architecture = x86_64_ps4 x86_64_ps5
-```
 
-If you install using `ci-libs.sh` and don't call `pacman -U` directly,
-changing `pacman.conf` is not necessary; the script overrides your
-system config at build time.
+[notpacbrew-ps4]
+Server = https://repos.rootless.net/notpacbrew/os/x86_64_ps4
+
+[notpacbrew-ps5]
+Server = https://repos.rootless.net/notpacbrew/os/x86_64_ps5
+```
 
 ### Debian full bootstrap (`ci-libs.sh`)
 
@@ -38,48 +41,46 @@ CARCH=x86_64_ps5 ./ci-libs.sh
 Note: `ci-libs.sh` relies on a manual build order and disables
 dependency checking at build-time.
 
-### Pacman-based incremental build & release (`pkgctl`)
+### Arch incremental build & release (`pkgctl`)
 
 Using the compatible `devtools` fork is more or less the same as when
 working with Arch sources.
 
 ```
 # Build the PS4 version of openlibm
-pkgctl build --arch x86_64_ps4 --repo pacbrew openlibm
+pkgctl build --arch x86_64_ps4 --repo notpacbrew openlibm
 
 # Build all available versions of zlib
-pkgctl build --repo pacbrew zlib
+pkgctl build --repo notpacbrew zlib
 
 # Release zlib
-pkgctl release --repo pacbrew zlib
+pkgctl release --repo notpacbrew zlib
 pkgctl db update
 
 # Rebuild zlib, release, and update DB in one step
-pkgctl build --rebuild -r -u --repo pacbrew zlib
+pkgctl build --rebuild -r -u --repo notpacbrew zlib
 ```
 
 #### Release tagging
 
-`pkgctl release --repo pacbrew` commits the relevant package sources
-with the message `upgpkg: pkgbase pkgver`, creates a
-signed tag `pkgbase/pkgver`, and uploads build artifacts
-to the Pacman binary host.
+`pkgctl release --repo notpacbrew` commits the relevant package sources
+with the message `upgpkg: pkgbase pkgver`, creates a signed tag
+`pkgbase/pkgver`, and uploads build artifacts to the Pacman binary host.
 
 #### Version bump checking
 
 ```
 $ pkgctl version check *
 Out-of-date
- ! curl: upgrade from version 8.18.0 to 8.23.0
+ ! curl: upgrade from version 8.18.0 to 8.24.0
  ! libmicrohttpd: upgrade from version 1.0.1 to 1.0.11
  ! libpsl: upgrade from version 0.21.5 to 0.23.3
  ! openlibm: upgrade from version 0.8.6 to 0.8.8
  ! openssl: upgrade from version 3.5.2 to 4.1.1
- ! ps4-homebrew-sdk-git: upgrade from version 0.8.4.r1.g848af7d to 0.9
 
 Summary
- ✓ Up-to-date: 9
- ! Out-of-date: 6
+ ✓ Up-to-date: 10
+ ! Out-of-date: 5
 ```
 
 ## Merged PKGBUILD organization
