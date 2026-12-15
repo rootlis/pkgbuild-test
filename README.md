@@ -96,7 +96,7 @@ things changed:
   sources, and the PS5 `libcxx` uses LLVM 18 sources. They have been
   given `pkgbase`s `libcxx15` and `libcxx18`, respectively.
 
-- Packages using a a Git source receive a `-git` suffix.
+- Packages using a Git source receive a `-git` suffix.
 
 - `pkgver` on `-git` packages is automatically set to the latest
   version.
