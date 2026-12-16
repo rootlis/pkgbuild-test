@@ -5,12 +5,12 @@ pkgrel=4
 pkgdesc="LLVM OpenMP Runtime Library"
 arch=(x86_64_ps4)
 url="https://openmp.llvm.org/"
-license=('Apache2')
-source=("https://github.com/llvm/llvm-project/releases/download/llvmorg-${pkgver}/llvm-project-${pkgver}.src.tar.xz")
-sha256sums=('8b5fcb24b4128cf04df1b0b9410ce8b1a729cb3c544e6da885d234280dedeac6')
-groups=('ps4-homebrew-dev')
-makedepends_x86_64_ps4=('ps4-homebrew-sdk' 'ps4-homebrew-libcxx')
-makedepends=('clang' 'llvm' 'lld' 'cmake')
+license=(Apache-2.0)
+source=("https://github.com/llvm/llvm-project/releases/download/llvmorg-$pkgver/llvm-project-$pkgver.src.tar.xz")
+sha256sums=(8b5fcb24b4128cf04df1b0b9410ce8b1a729cb3c544e6da885d234280dedeac6)
+groups=(ps4-homebrew-dev)
+makedepends_x86_64_ps4=(ps4-homebrew-sdk ps4-homebrew-libcxx)
+makedepends=(clang llvm lld cmake)
 
 build() {
 	cd llvm-project-$pkgver.src
@@ -18,7 +18,7 @@ build() {
 	source "${PS4_HOMEBREW_SDK}/toolchain/orbis.sh"
 
 	${CMAKE} -S runtimes -B build \
-		-DCMAKE_INSTALL_PREFIX="${PS4_HOMEBREW_SDK}/target" \
+		-DCMAKE_INSTALL_PREFIX="${SYSROOT}" \
 		-DCMAKE_BUILD_TYPE=Release \
 		-DLLVM_ENABLE_RUNTIMES="openmp" \
 		-DLIBOMP_ENABLE_SHARED=NO \
