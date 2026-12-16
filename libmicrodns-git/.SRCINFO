@@ -1,7 +1,7 @@
-pkgbase = libmicrodns
+pkgbase = libmicrodns-git
 	pkgdesc = Minimal mDNS resolver library
 	pkgver = 0.2.0.r30.g02ad4cb
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/videolabs/libmicrodns
 	arch = x86_64_ps4
 	arch = x86_64_ps5
@@ -11,7 +11,7 @@ pkgbase = libmicrodns
 	makedepends = clang
 	makedepends = llvm
 	makedepends = lld
-	source = git+https://github.com/videolabs/libmicrodns.git
+	source = libmicrodns-git::git+https://github.com/videolabs/libmicrodns.git
 	source = add-SO_REUSEPORT-for-multicast-compatibility.patch
 	source = avoid-using-MCAST_JOIN_GROUP-when-possible.patch
 	sha256sums = SKIP
@@ -20,10 +20,10 @@ pkgbase = libmicrodns
 	makedepends_x86_64_ps4 = ps4-homebrew-sdk
 	makedepends_x86_64_ps5 = ps5-payload-sdk
 
-pkgname = ps4-homebrew-libmicrodns
+pkgname = ps4-homebrew-libmicrodns-git
 	arch = x86_64_ps4
 	groups = ps4-homebrew-dev
 
-pkgname = ps5-payload-libmicrodns
+pkgname = ps5-payload-libmicrodns-git
 	arch = x86_64_ps5
 	groups = ps5-payload-dev
