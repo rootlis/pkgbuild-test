@@ -1,7 +1,7 @@
 pkgbase=libmicrodns-git
 pkgname=(ps4-homebrew-$pkgbase ps5-payload-$pkgbase)
 pkgver=0.2.0.r30.g02ad4cb
-pkgrel=2
+pkgrel=3
 pkgdesc='Minimal mDNS resolver library'
 url='https://github.com/videolabs/libmicrodns'
 arch=(x86_64_ps4 x86_64_ps5)
@@ -52,6 +52,8 @@ build() {
 package_ps4-homebrew-libmicrodns-git() {
 	arch=(x86_64_ps4)
 	groups=('ps4-homebrew-dev')
+	provides=(ps4-homebrew-libmicrodns)
+	conflicts=(ps4-homebrew-libmicrodns)
 
 	cd $pkgbase
 
@@ -63,6 +65,8 @@ package_ps4-homebrew-libmicrodns-git() {
 package_ps5-payload-libmicrodns-git() {
 	arch=(x86_64_ps5)
 	groups=('ps5-payload-dev')
+	provides=(ps5-payload-libmicrodns)
+	conflicts=(ps5-payload-libmicrodns)
 
 	cd $pkgbase
 
