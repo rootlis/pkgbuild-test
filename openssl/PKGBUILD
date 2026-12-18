@@ -4,29 +4,34 @@ pkgver=4.1.1
 pkgrel=1
 pkgdesc='The Open Source toolkit for Secure Sockets Layer and Transport Layer Security'
 url='https://www.openssl.org'
-license=('Apache-2.0')
+license=(Apache-2.0)
 arch=(x86_64_ps4 x86_64_ps5)
-source=("https://github.com/openssl/${pkgbase}/releases/download/${pkgbase}-${pkgver}/${pkgbase}-${pkgver}.tar.gz")
-sha256sums=('cb6a1080edd2f71fd0cf785d57df479fe67998aa166151f407cb50e50db8fc62')
-makedepends_x86_64_ps4=('ps4-homebrew-sdk')
-makedepends_x86_64_ps5=('ps5-payload-sdk')
-makedepends=('clang' 'llvm' 'lld')
+source=("https://github.com/openssl/$pkgbase/releases/download/$pkgbase-$pkgver/$pkgbase-$pkgver.tar.gz")
+sha256sums=(cb6a1080edd2f71fd0cf785d57df479fe67998aa166151f407cb50e50db8fc62)
+makedepends_x86_64_ps4=(ps4-homebrew-sdk)
+makedepends_x86_64_ps5=(ps5-payload-sdk)
+makedepends=(clang llvm lld)
 
 build() {
 	cd $pkgbase-$pkgver
 
+	local configure_args=()
+
 	case $CARCH in
-	x86_64_ps4) source "${PS4_HOMEBREW_SDK}/toolchain/orbis.sh" ;;
+	x86_64_ps4) source "${PS4_HOMEBREW_SDK}/toolchain/orbis.sh"
+		configure_args+=(no-module)
+		;;
 	x86_64_ps5) source "${PS5_PAYLOAD_SDK}/toolchain/prospero.sh" ;;
 	esac
 
-	./Configure BSD-x86_64 no-tests no-apps no-shared --prefix="${PREFIX}"
+	./Configure BSD-x86_64 no-tests no-apps no-shared \
+		"${configure_args[@]}" --prefix="${PREFIX}"
 	${MAKE} build_sw
 }
 
 package_ps4-homebrew-openssl() {
 	arch=(x86_64_ps4)
-	groups=('ps4-homebrew-dev')
+	groups=(ps4-homebrew-dev)
 
 	cd $pkgbase-$pkgver
 
@@ -37,12 +42,12 @@ package_ps4-homebrew-openssl() {
 
 package_ps5-payload-openssl() {
 	arch=(x86_64_ps5)
-	groups=('ps5-payload-dev')
+	groups=(ps5-payload-dev)
 
 	cd $pkgbase-$pkgver
 
 	source "${PS5_PAYLOAD_SDK}/toolchain/prospero.sh"
 
-	${MAKE} install_sw DESTDIR=${pkgdir}/${PS5_SYSROOT}
+	${MAKE} install_sw DESTDIR="${pkgdir}/${PS5_SYSROOT}"
 	${PS5_CROSS_FIX_ROOT} "${pkgdir}/${PS5_SYSROOT}/${PREFIX}"
 }
