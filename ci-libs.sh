@@ -10,7 +10,7 @@ MAKEPKG_LIBRARY=${MAKEPKG_LIBRARY:-/usr/share/makepkg}
 . "$MAKEPKG_LIBRARY/util/message.sh"
 
 PKGS_PS4=(
-	ps4-homebrew-sdk-git openlibm zlib libcxx15 openmp15 bzip2 dht
+	ps4-homebrew-sdk-git openlibm zlib libcxx20 openmp20 bzip2 dht
 	enet expat faad2 fast_float fmt freetype fontconfig giflib glm
 	harfbuzz jansson lame lexbor libb64 libconfig libdeflate
 	libfribidi libass libiconv libmad libmicrodns-git
