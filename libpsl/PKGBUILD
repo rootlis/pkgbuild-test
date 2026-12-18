@@ -1,45 +1,52 @@
 pkgbase=libpsl
 pkgname=(ps4-homebrew-$pkgbase ps5-payload-$pkgbase)
 pkgver=0.23.3
-pkgrel=1
+pkgrel=2
 pkgdesc='Public Suffix List library'
 url='https://github.com/rockdaboot/libpsl'
 arch=(x86_64_ps4 x86_64_ps5)
-license=('MIT')
+license=(MIT)
 source=("$url/releases/download/$pkgver/$pkgbase-$pkgver.tar.gz")
-sha256sums=('93941f85a1e7bd593fa94f299233cb5dfc91cd144fd9a78a6ceb75001c5b03be')
-makedepends_x86_64_ps4=('ps4-homebrew-sdk')
-makedepends_x86_64_ps5=('ps5-payload-sdk')
-makedepends=('git' 'clang' 'llvm' 'lld')
+sha256sums=(93941f85a1e7bd593fa94f299233cb5dfc91cd144fd9a78a6ceb75001c5b03be)
+makedepends_x86_64_ps4=(ps4-homebrew-sdk)
+makedepends_x86_64_ps5=(ps5-payload-sdk)
+makedepends=(git clang llvm lld)
 
 build() {
 	cd $pkgbase-$pkgver
 
+	local configure_args=() make_args=()
+
 	case $CARCH in
-	x86_64_ps4) source "${PS4_HOMEBREW_SDK}/toolchain/orbis.sh" ;;
+	x86_64_ps4) source "${PS4_HOMEBREW_SDK}/toolchain/orbis.sh"
+		configure_args+=(--disable-man)
+		make_args+=(bin_PROGRAMS= bin_SCRIPTS=)
+		;;
 	x86_64_ps5) source "${PS5_PAYLOAD_SDK}/toolchain/prospero.sh" ;;
 	esac
 
 	./configure --prefix="${PREFIX}" --host=x86_64-pc-freebsd \
 		--enable-static --disable-shared \
-		--disable-nls --disable--gtk-doc-html
-	${MAKE}
+		--disable-nls --disable-gtk-doc-html \
+		"${configure_args[@]}"
+	${MAKE} "${make_args[@]}"
 }
 
 package_ps4-homebrew-libpsl() {
 	arch=(x86_64_ps4)
-	groups=('ps4-homebrew-dev')
+	groups=(ps4-homebrew-dev)
 
 	cd $pkgbase-$pkgver
 
 	source "${PS4_HOMEBREW_SDK}/toolchain/orbis.sh"
 
-	${MAKE} install DESTDIR="${pkgdir}/${SYSROOT}"
+	${MAKE} install bin_PROGRAMS= bin_SCRIPTS= dist_man_MANS= \
+		DESTDIR="${pkgdir}/${SYSROOT}"
 }
 
 package_ps5-payload-libpsl() {
 	arch=(x86_64_ps5)
-	groups=('ps5-payload-dev')
+	groups=(ps5-payload-dev)
 
 	cd $pkgbase-$pkgver
 
