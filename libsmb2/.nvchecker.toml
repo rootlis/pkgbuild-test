@@ -1,4 +1,5 @@
 [libsmb2]
 source = "git"
 git = "https://github.com/sahlberg/libsmb2.git"
-prefix = "v"
+include_regex = 'libsmb2-[0-9]+(?:\.[0-9]+)+'
+prefix = "libsmb2-"
