@@ -24,6 +24,13 @@ Server = https://repos.rootless.net/notpacbrew/os/x86_64_ps4
 Server = https://repos.rootless.net/notpacbrew/os/x86_64_ps5
 ```
 
+Also, locally sign PGP key `F408A7624D0903FA` to verify packages.
+
+```
+pacman-key --recv-keys F408A7624D0903FA
+pacman-key --lsign-key F408A7624D0903FA
+```
+
 ### Debian full bootstrap (`ci-libs.sh`)
 
 Hard-code the build order in `ci-libs.sh`, then call it with the right
@@ -44,7 +51,7 @@ dependency checking at build-time.
 ### Arch incremental build & release (`pkgctl`)
 
 Using the compatible `devtools` fork is more or less the same as when
-working with Arch sources.
+working with Arch sources, except you must specify the target repo.
 
 ```
 # Build the PS4 version of openlibm
@@ -57,17 +64,24 @@ pkgctl build --repo notpacbrew zlib
 pkgctl release --repo notpacbrew zlib
 pkgctl db update
 
-# Rebuild zlib, release, and update DB in one step
-pkgctl build --rebuild -r -u --repo notpacbrew zlib
+# Edit zlib PKGBUILD, rebuild, release, and update DB in one step
+pkgctl build -e --rebuild -r -u --repo notpacbrew zlib
 ```
 
 #### Release tagging
 
-`pkgctl release --repo notpacbrew` commits the relevant package sources
-with the message `upgpkg: pkgbase pkgver`, creates a signed tag
-`pkgbase/pkgver`, and uploads build artifacts to the Pacman binary host.
+`pkgctl release --repo notpacbrew` generates a .SRCINFO, commits the
+package sources with the message `upgpkg: pkgbase pkgver`, creates a
+signed tag `pkgbase/pkgver`, and uploads build artifacts to the Pacman
+binary host.
 
 #### Version bump checking
+
+`.nvchecker.toml` files are included for some sources. Auto-generate new
+ones with `pkgctl version setup <pkgbase>` or grab a 0BSD-licensed one
+from [other
+PKGBUILDs](https://gitlab.archlinux.org/archlinux/packaging/packages).
+Check for updates like this:
 
 ```
 $ pkgctl version check *
