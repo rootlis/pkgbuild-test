@@ -15,12 +15,12 @@ makedepends=(git clang llvm lld)
 build() {
 	cd $pkgbase-$pkgver
 
-	local configure_args=()
+	local configure_args=() make_args=()
 
 	case $CARCH in
 	x86_64_ps4) source "${PS4_HOMEBREW_SDK}/toolchain/orbis.sh"
 		configure_args+=(--disable-man)
-		make_args+=(install bin_PROGRAMS= bin_SCRIPTS=)
+		make_args+=(bin_PROGRAMS= bin_SCRIPTS=)
 		;;
 	x86_64_ps5) source "${PS5_PAYLOAD_SDK}/toolchain/prospero.sh" ;;
 	esac
@@ -40,7 +40,8 @@ package_ps4-homebrew-libpsl() {
 
 	source "${PS4_HOMEBREW_SDK}/toolchain/orbis.sh"
 
-	${MAKE} bin_PROGRAMS= bin_SCRIPTS= DESTDIR="${pkgdir}/${SYSROOT}"
+	${MAKE} install bin_PROGRAMS= bin_SCRIPTS= dist_man_MANS= \
+		DESTDIR="${pkgdir}/${SYSROOT}"
 }
 
 package_ps5-payload-libpsl() {
