@@ -1,13 +1,13 @@
 pkgbase=openssl
 pkgname=(ps4-homebrew-$pkgbase ps5-payload-$pkgbase)
-pkgver=4.1.1
+pkgver=3.5.10
 pkgrel=2
 pkgdesc='The Open Source toolkit for Secure Sockets Layer and Transport Layer Security'
 url='https://www.openssl.org'
 license=(Apache-2.0)
 arch=(x86_64_ps4 x86_64_ps5)
 source=("https://github.com/openssl/$pkgbase/releases/download/$pkgbase-$pkgver/$pkgbase-$pkgver.tar.gz")
-sha256sums=(cb6a1080edd2f71fd0cf785d57df479fe67998aa166151f407cb50e50db8fc62)
+sha256sums=(809c73022dfbda5dc7c6c6908cb838d59cbbace61c02f4e6b5cbf0b3c456ca03)
 makedepends_x86_64_ps4=(ps4-homebrew-sdk)
 makedepends_x86_64_ps5=(ps5-payload-sdk)
 makedepends=(clang llvm lld)
