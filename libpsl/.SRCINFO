@@ -1,7 +1,7 @@
 pkgbase = libpsl
 	pkgdesc = Public Suffix List library
 	pkgver = 0.23.3
-	pkgrel = 1
+	pkgrel = 3
 	url = https://github.com/rockdaboot/libpsl
 	arch = x86_64_ps4
 	arch = x86_64_ps5
