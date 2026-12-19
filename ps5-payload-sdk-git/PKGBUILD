@@ -1,6 +1,6 @@
 pkgname=ps5-payload-sdk-git
-pkgver=0.50.r1.g6dfb63e
-pkgrel=6
+pkgver=0.50.r4.gc733146
+pkgrel=1
 pkgdesc="An SDK for PS5 payloads that uses dynamic linking"
 arch=(any)
 license=(GPL-3.0-or-later)
