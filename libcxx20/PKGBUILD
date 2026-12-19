@@ -21,11 +21,11 @@ makedepends_x86_64_ps4=(ps4-homebrew-sdk)
 makedepends=(cmake clang llvm lld)
 
 prepare() {
-    cd llvm-project-$pkgver.src
+	cd llvm-project-$pkgver.src
 
-    for p in "${srcdir}"/[0-9][0-9][0-9][0-9]-*.patch; do
-	patch -Np1 -i "$p"
-    done
+	for p in "${srcdir}"/[0-9][0-9][0-9][0-9]-*.patch; do
+		patch -Np1 -i "$p"
+	done
 }
 
 build() {
