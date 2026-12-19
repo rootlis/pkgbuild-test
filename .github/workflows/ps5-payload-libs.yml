@@ -31,7 +31,7 @@ jobs:
         sudo python3 -m pip install --break-system-packages 'meson>=1.4.0'
 
     - name: Build artifacts
-      run: bash CARCH=x86_64_ps5 ci-libs.sh
+      run: CARCH=x86_64_ps5 bash ci-libs.sh
 
     - name: Package artifacts
       run: tar -czf ps5-payload-dev.tar.gz -C / opt/ps5-payload-sdk
