@@ -1,7 +1,7 @@
 pkgbase=libsmb2
 pkgname=(ps4-homebrew-$pkgbase ps5-payload-$pkgbase)
 pkgver=6.3.2
-pkgrel=1
+pkgrel=2
 pkgdesc="SMB2/3 userspace client"
 url='https://github.com/sahlberg/libsmb2'
 arch=(x86_64_ps4 x86_64_ps5)
