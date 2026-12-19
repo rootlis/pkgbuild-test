@@ -106,9 +106,9 @@ things changed:
   so `dbscripts` can locate a tagged release's source files.
 
 - Packages receive a `pkgbase` with a version number when PS4/PS5
-  sources don't match. For example, the PS4 `libcxx` uses LLVM 15
+  sources don't match. For example, the PS4 `libcxx` uses LLVM 20
   sources, and the PS5 `libcxx` uses LLVM 18 sources. They have been
-  given `pkgbase`s `libcxx15` and `libcxx18`, respectively.
+  given `pkgbase`s `libcxx20` and `libcxx18`, respectively.
 
 - Packages using a Git source receive a `-git` suffix.
 
