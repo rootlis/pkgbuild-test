@@ -31,7 +31,7 @@ pacman-key --recv-keys F408A7624D0903FA
 pacman-key --lsign-key F408A7624D0903FA
 ```
 
-### Debian full bootstrap (`ci-libs.sh`)
+### Full bootstrap (`ci-libs.sh`)
 
 Hard-code the build order in `ci-libs.sh`, then call it with the right
 environment variable. All previous versions of these packages will
@@ -48,10 +48,13 @@ CARCH=x86_64_ps5 ./ci-libs.sh
 Note: `ci-libs.sh` relies on a manual build order and disables
 dependency checking at build-time.
 
-### Arch incremental build & release (`pkgctl`)
+### Per-PKGBUILD build & release (`pkgctl`)
 
-Using the compatible `devtools` fork is more or less the same as when
-working with Arch sources, except you must specify the target repo.
+Using the [compatible `devtools`
+fork](https://github.com/rootlis/devtools) is more or less the same as
+when working with Arch sources, except you must specify the target repo.
+Follow the installation instructions in that repo and add PGP key
+`F408A7624D0903FA` to `pacman-key` as above.
 
 ```
 # Build the PS4 version of openlibm
@@ -67,6 +70,8 @@ pkgctl db update
 # Edit zlib PKGBUILD, rebuild, release, and update DB in one step
 pkgctl build -e --rebuild -r -u --repo notpacbrew zlib
 ```
+
+Note: `devtools` has also been tested on Ubuntu LTS 26.04 in WSL2.
 
 #### Release tagging
 
